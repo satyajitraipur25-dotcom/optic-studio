@@ -1,0 +1,435 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thumbnail Design Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* SPOTLIGHT CURSOR */
+
+.cursor{
+position:fixed;
+width:400px;
+height:400px;
+background:radial-gradient(circle,#ffd90033,transparent 60%);
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:1;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 10%;
+position:sticky;
+top:0;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(15px);
+z-index:100;
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#FFD600;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+opacity:.8;
+}
+
+nav a:hover{
+color:#FFD600;
+}
+
+/* HERO */
+
+.hero{
+height:95vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:75px;
+max-width:950px;
+background:linear-gradient(90deg,#FFD600,#ffffff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+margin-top:20px;
+max-width:650px;
+color:#aaa;
+font-size:18px;
+}
+
+.hero button{
+margin-top:35px;
+padding:18px 45px;
+background:#FFD600;
+border:none;
+border-radius:50px;
+font-weight:600;
+cursor:pointer;
+font-size:16px;
+}
+
+/* GLASS */
+
+.glass{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+border-radius:20px;
+}
+
+/* SECTIONS */
+
+.section{
+padding:120px 10%;
+position:relative;
+z-index:2;
+}
+
+.section-title{
+font-size:42px;
+text-align:center;
+margin-bottom:70px;
+color:#FFD600;
+}
+
+/* FLOATING THUMBNAILS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+}
+
+.thumb{
+overflow:hidden;
+border-radius:20px;
+transform-style:preserve-3d;
+transition:.5s;
+}
+
+.thumb img{
+width:100%;
+transition:.6s;
+}
+
+.thumb:hover{
+transform:rotateX(6deg) rotateY(-6deg) scale(1.07);
+}
+
+.thumb:hover img{
+transform:scale(1.15);
+}
+
+/* ANALYTICS DASHBOARD */
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+}
+
+.metric{
+padding:30px;
+text-align:center;
+}
+
+.metric h2{
+font-size:45px;
+color:#FFD600;
+}
+
+.metric p{
+color:#aaa;
+}
+
+/* VIDEO PREVIEW */
+
+.video-preview{
+max-width:800px;
+margin:auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+.video-preview iframe{
+width:100%;
+height:450px;
+border:none;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.testimonial{
+padding:30px;
+}
+
+.testimonial h4{
+color:#FFD600;
+margin-top:10px;
+}
+
+.rating{
+color:#FFD600;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.contact button{
+margin-top:30px;
+padding:20px 50px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:#FFD600;
+cursor:pointer;
+font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+color:#777;
+margin-top:80px;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+
+<div class="logo">ThumbnailAgency</div>
+
+<ul>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#analytics">Results</a></li>
+<li><a href="#video">Preview</a></li>
+<li><a href="#clients">Clients</a></li>
+<li><a href="#contact">Hire Me</a></li>
+</ul>
+
+</nav>
+
+
+<section class="hero">
+
+<h1>Thumbnails That Turn Views Into Clicks</h1>
+
+<p>Creative agency level YouTube thumbnail design focused on CTR growth and viral performance.</p>
+
+<button onclick="scrollPortfolio()">View Portfolio</button>
+
+</section>
+
+
+<section class="section" id="portfolio">
+
+<h2 class="section-title">Featured Thumbnails</h2>
+
+<div class="grid">
+
+<div class="thumb glass"><img src="https://i.ytimg.com/vi/kXYiU_JCYtU/maxresdefault.jpg"></div>
+<div class="thumb glass"><img src="https://i.ytimg.com/vi/ysz5S6PUM-U/maxresdefault.jpg"></div>
+<div class="thumb glass"><img src="https://i.ytimg.com/vi/e-ORhEE9VVg/maxresdefault.jpg"></div>
+<div class="thumb glass"><img src="https://i.ytimg.com/vi/ScMzIvxBSi4/maxresdefault.jpg"></div>
+
+</div>
+
+</section>
+
+
+<section class="section" id="analytics">
+
+<h2 class="section-title">Performance Analytics</h2>
+
+<div class="dashboard">
+
+<div class="metric glass">
+<h2 class="counter" data-target="25">0</h2>
+<p>Million Views Generated</p>
+</div>
+
+<div class="metric glass">
+<h2 class="counter" data-target="22">0</h2>
+<p>Average CTR %</p>
+</div>
+
+<div class="metric glass">
+<h2 class="counter" data-target="600">0</h2>
+<p>Thumbnails Designed</p>
+</div>
+
+<div class="metric glass">
+<h2 class="counter" data-target="120">0</h2>
+<p>Clients Worldwide</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section" id="video">
+
+<h2 class="section-title">Thumbnail Performance Example</h2>
+
+<div class="video-preview glass">
+
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+
+</div>
+
+</section>
+
+
+<section class="section" id="clients">
+
+<h2 class="section-title">Client Testimonials</h2>
+
+<div class="testimonials">
+
+<div class="testimonial glass">
+<p>"CTR increased from 5% to 18% after these thumbnails."</p>
+<h4>Gaming Creator</h4>
+<div class="rating">★★★★★</div>
+</div>
+
+<div class="testimonial glass">
+<p>"Looks like MrBeast quality thumbnails."</p>
+<h4>Challenge Channel</h4>
+<div class="rating">★★★★★</div>
+</div>
+
+<div class="testimonial glass">
+<p>"Best thumbnail designer we hired."</p>
+<h4>Tech YouTuber</h4>
+<div class="rating">★★★★★</div>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section contact" id="contact">
+
+<h2 class="section-title">Work With Me</h2>
+
+<p>Get high converting thumbnails for your channel.</p>
+
+<button onclick="hire()">Hire Me</button>
+
+</section>
+
+
+<footer>
+
+© 2026 ThumbnailAgency
+
+</footer>
+
+
+<script>
+
+/* CURSOR SPOTLIGHT */
+
+document.addEventListener("mousemove",e=>{
+let cursor=document.getElementById("cursor");
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* SCROLL */
+
+function scrollPortfolio(){
+document.getElementById("portfolio").scrollIntoView({behavior:"smooth"});
+}
+
+/* COUNTERS */
+
+document.querySelectorAll(".counter").forEach(counter=>{
+let update=()=>{
+let target=+counter.dataset.target;
+let count=+counter.innerText;
+let speed=target/100;
+
+if(count<target){
+counter.innerText=Math.ceil(count+speed);
+setTimeout(update,30);
+}else{
+counter.innerText=target;
+}
+}
+update();
+});
+
+/* HIRE BUTTON */
+
+function hire(){
+alert("Contact via Fiverr / Upwork / Email.");
+}
+
+</script>
+
+</body>
+</html>
+```
